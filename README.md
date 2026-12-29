@@ -1,20 +1,30 @@
 # normfmt
 
 Preview and apply whitespace fixes to C source and header files using
-[the 42 Norm v4.1](en.norm.pdf). `normfmt` uses Tree-sitter C for syntax
+[the 42 Norm v4.1](https://github.com/obenchkroune/normfmt/blob/main/en.norm.pdf).
+`normfmt` uses Tree-sitter C for syntax
 and checks proposed edits with Norminette 3.3.60.
 
-## Run from this project
+## Installation
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and a
-C compiler such as GCC or Clang on Linux or macOS, then run:
+C compiler such as GCC or Clang on Linux or macOS. Use Python 3.12 or later.
+To install the published package:
 
 ```sh
-uv sync --locked
-uv run normfmt --help
-uv run normfmt path/to/main.c           # preview a unified diff
-uv run normfmt --check path/to/src/     # check without writing
-uv run normfmt --write path/to/src/     # apply validated changes
+uv tool install normfmt
+```
+
+To install from a local checkout instead, run `uv tool install .` in the
+repository root. Run `uv tool update-shell` if the command isn't on your PATH.
+
+## Usage
+
+```sh
+normfmt --help
+normfmt path/to/main.c           # preview a unified diff
+normfmt --check path/to/src/     # check without writing
+normfmt --write path/to/src/     # apply validated changes
 ```
 
 Pass one or more files or directories. Directory searches include `.c` and `.h`
@@ -56,7 +66,7 @@ Each `.c` or `.h` file is checked independently. For projects with custom
 include paths, macros or compiler settings, match the build environment:
 
 ```sh
-CC=clang uv run normfmt -I include -D DEBUG=1 src/
+CC=clang normfmt -I include -D DEBUG=1 src/
 ```
 
 `-I` and `-D` can be repeated. Missing headers and headers that depend on
@@ -110,6 +120,7 @@ test suite runs the fixture programs. The `functions/`, `limits/` and
 `rejected/` directories contain boundary cases and compile failures.
 
 ```sh
+uv sync --locked
 uv run pytest
 uv run ruff check .
 uv run ruff format --check .

@@ -7,6 +7,7 @@ import os
 import stat
 import sys
 import tempfile
+from importlib.metadata import version
 from pathlib import Path
 
 from .pipeline import ProcessingError, process
@@ -90,6 +91,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         prog="normfmt",
         description="Preview formatting changes to .c and .h files as a unified diff.",
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"%(prog)s {version('normfmt')}"
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
