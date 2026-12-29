@@ -1,0 +1,2 @@
+# Fixture bytes, including CRLF and intentional whitespace, are test inputs.
+tests/fixtures/** -text
